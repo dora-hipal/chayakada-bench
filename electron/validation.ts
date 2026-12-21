@@ -1,0 +1,3 @@
+export const isUuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
+export function cleanAlias(v:unknown,fallback:string){const s=typeof v==='string'?v.trim().replace(/\s+/g,' ').slice(0,80):'';return s||fallback}
+export function cleanRect(v:unknown){if(!v||typeof v!=='object')throw new Error('Invalid workspace bounds');const r=v as Record<string,unknown>;const n=(k:string)=>{const x=Number(r[k]);if(!Number.isFinite(x))throw new Error('Invalid workspace bounds');return Math.round(x)};return{x:Math.max(0,n('x')),y:Math.max(0,n('y')),width:Math.max(200,n('width')),height:Math.max(200,n('height'))};}

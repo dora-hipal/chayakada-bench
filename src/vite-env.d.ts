@@ -1,0 +1,3 @@
+/// <reference types="vite/client" />
+import type {Snapshot} from '../shared/types';
+declare global{interface Window{chayakadaBench:{getState():Promise<Snapshot>;setBounds(r:unknown):Promise<void>;createAccount(i:unknown):Promise<Snapshot>;selectAccount(id:string):Promise<Snapshot>;renameAccount(id:string,a:string):Promise<Snapshot>;moveAccount(id:string,d:number):Promise<Snapshot>;clearAccount(id:string):Promise<Snapshot>;deleteAccount(id:string):Promise<Snapshot>;navigate(id:string,a:string):Promise<Snapshot>;updateSettings(s:unknown):Promise<Snapshot>;exportAccounts():Promise<Snapshot>;importAccounts():Promise<Snapshot>;onState(cb:(s:Snapshot)=>void):()=>void}}}
